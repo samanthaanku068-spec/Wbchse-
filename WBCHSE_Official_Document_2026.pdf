@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WBCHSE_Official_Document_2026.pdf</title>
+    <style>
+        body {
+            background-color: #525659; /* PDF viewer gray background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .pdf-page {
+            background-color: white;
+            width: 80%;
+            max-width: 800px;
+            height: 90vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            padding: 40px;
+            box-sizing: border-box;
+            overflow: hidden;
+            position: relative;
+        }
+        .header {
+            border-bottom: 2px solid #003366;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            color: #003366;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #003366;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 20px;
+        }
+        button:hover { background-color: #0055a4; }
+        
+        #secretContent {
+            display: none;
+            text-align: center;
+        }
+        .monkey-img {
+            width: 300px;
+            border-radius: 10px;
+        }
+        .prank-text {
+            color: red;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="pdf-page">
+    <div class="header">
+        <h1>WBCHSE</h1>
+        <p>West Bengal Council of Higher Secondary Education</p>
+        <hr>
+        <p style="font-size: 0.8rem; color: #666;">Document Reference: WB-7721-SECURE</p>
+    </div>
+
+    <div id="loginSection">
+        <h3 style="color: #d9534f;">⚠️ ENCRYPTED FILE</h3>
+        <p>This file is protected. Please verify your identity to view the Important Notice.</p>
+        
+        <div class="form-group">
+            <label>Full Name:</label>
+            <input type="text" id="name" placeholder="Enter Name">
+        </div>
+        <div class="form-group">
+            <label>Age:</label>
+            <input type="number" id="age" placeholder="Enter Age">
+        </div>
+        <div class="form-group">
+            <label>Security Password:</label>
+            <input type="password" id="pass" placeholder="Enter Password">
+        </div>
+        
+        <button onclick="unlockFile()">UNLOCK DOCUMENT</button>
+    </div>
+
+    <div id="secretContent">
+        <img src="monkey.jpg" alt="Monkey" class="monkey-img">
+        <div class="prank-text">GOTCHA! 🐒</div>
+        <p style="font-size: 1.5rem;">This is a PRANK!</p>
+        <p id="personalizedMessage"></p>
+    </div>
+</div>
+
+<script>
+    function unlockFile() {
+        const name = document.getElementById('name').value;
+        const age = document.getElementById('age').value;
+        const pass = document.getElementById('pass').value;
+
+        if (pass === "1234" && age >= 18) {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('secretContent').style.display = 'block';
+            document.getElementById('personalizedMessage').innerText = "Nice try, " + name + "!";
+        } else if (age < 18) {
+            alert("You must be 18 to view this document.");
+        } else {
+            alert("Access Denied: Invalid Password.");
+        }
+    }
+</script>
+
+</body>
+</html>
+
